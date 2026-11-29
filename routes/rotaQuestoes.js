@@ -12,6 +12,7 @@ router.get("/questoes", async function (req, res) {
         SELECT
             q.id_questao,
             q.enunciado,
+            q.explicacao,
             (q.imagem IS NOT NULL) AS tem_imagem,
             v.nome AS vestibular,
             v.banca,
@@ -42,13 +43,14 @@ router.get("/questoes", async function (req, res) {
             ON d.id_disciplina = c.id_disciplina
 
         GROUP BY
-            q.id_questao,
-            q.enunciado,
-            q.imagem,
-            v.id_vestibular,
-            v.nome,
-            v.banca,
-            v.ano
+        q.id_questao,
+        q.enunciado,
+        q.explicacao,
+        q.imagem,
+        v.id_vestibular,
+        v.nome,
+        v.banca,
+        v.ano
 
         ORDER BY q.id_questao
     `);
@@ -346,9 +348,9 @@ router.get("/api/filtros", async function (req, res) {
         // banca e ano não têm tabela própria, então o valor é o próprio nome
         bancas: bancas.map(b => ({ id: b.nome, nome: b.nome })),
         anos: anos.map(a => ({
-        id: String(a.nome),
-        nome: String(a.nome),
-        bancas: a.bancas ? a.bancas.split("||") : []
+            id: String(a.nome),
+            nome: String(a.nome),
+            bancas: a.bancas ? a.bancas.split("||") : []
         }))
     });
 });

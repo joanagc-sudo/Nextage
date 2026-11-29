@@ -44,7 +44,7 @@ document.querySelectorAll(".btn-verificar").forEach(btn => {
             const p = document.createElement("p");
             p.className = "mt-2 mb-0";
             p.textContent = dados.explicacao;
-            resultado.append(p);
+            
         }
     });
 });
