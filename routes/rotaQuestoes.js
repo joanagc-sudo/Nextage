@@ -13,7 +13,10 @@ router.get("/questoes", async function (req, res) {
             q.id_questao,
             q.enunciado,
             q.explicacao,
-            (q.imagem IS NOT NULL) AS tem_imagem,
+            q.tipo_imagem,
+            q.imagem,
+            q.imagem,
+            (q.imagem IS NOT NULL AND q.imagem <> '') AS tem_imagem,
             v.nome AS vestibular,
             v.banca,
             v.ano,
@@ -226,96 +229,66 @@ router.post(
     express.json(),
     async function (req, res) {
 
-        const idQuestao =
-            Number(req.params.id);
+        try {
+            const idQuestao = Number(req.params.id);
+            const idAlternativa = Number(req.body.id_alternativa);
 
-        const idAlternativa =
-            Number(req.body.id_alternativa);
-
-
-        const [[questao]] =
-            await conn.query(
+            const [[questao]] = await conn.query(
                 `
                 SELECT
                     id_alternativa_correta,
                     explicacao
-
                 FROM questoes
-
                 WHERE id_questao = ?
                 `,
                 [idQuestao]
             );
 
+            if (!questao) {
+                return res.status(404).json({
+                    erro: "Questão não encontrada"
+                });
+            }
 
-        if (!questao) {
+            const acertou =
+                Number(questao.id_alternativa_correta) === idAlternativa;
 
-            return res.status(404).json({
-                erro: "Questão não encontrada"
+            const idUsuario = req.session?.usuario?.id;
+
+            if (idUsuario) {
+                await conn.query(
+                    `
+                    INSERT INTO responder
+                    (id_usuario, id_questao, data, certo)
+                    VALUES (?, ?, CURDATE(), ?)
+                    ON DUPLICATE KEY UPDATE
+                        data = CURDATE(),
+                        certo = ?
+                    `,
+                    [
+                        idUsuario,
+                        idQuestao,
+                        acertou ? 1 : 0,
+                        acertou ? 1 : 0
+                    ]
+                );
+            }
+
+            return res.json({
+                acertou,
+                id_correta: questao.id_alternativa_correta,
+                explicacao: questao.explicacao
             });
 
+        } catch (erro) {
+            console.error("ERRO AO VERIFICAR QUESTÃO:", erro);
+
+            return res.status(500).json({
+                erro: "Erro interno ao verificar a resposta."
+            });
         }
-
-
-        const acertou =
-            questao.id_alternativa_correta ===
-            idAlternativa;
-
-
-        // Pega o ID do usuário logado
-
-        const idUsuario =
-            req.session?.usuario?.id;
-
-
-        if (idUsuario) {
-
-            await conn.query(
-                `
-                INSERT INTO responder
-                (
-                    id_usuario,
-                    id_questao,
-                    data,
-                    certo
-                )
-
-                VALUES
-                (
-                    ?,
-                    ?,
-                    CURDATE(),
-                    ?
-                )
-
-                ON DUPLICATE KEY UPDATE
-                    data = CURDATE(),
-                    certo = ?
-                `,
-                [
-                    idUsuario,
-                    idQuestao,
-                    acertou ? 1 : 0,
-                    acertou ? 1 : 0
-                ]
-            );
-
-        }
-
-
-        res.json({
-
-            acertou,
-
-            id_correta:
-                questao.id_alternativa_correta,
-
-            explicacao:
-                questao.explicacao
-
-        });
-
-    });
+    }
+);
 
 router.get("/api/filtros", async function (req, res) {
     const [disciplinas] = await conn.query(

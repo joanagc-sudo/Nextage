@@ -1,50 +1,86 @@
 // verifica as respostas das questões
 document.querySelectorAll(".btn-verificar").forEach(btn => {
     btn.addEventListener("click", async () => {
-        const id = btn.dataset.questao;
-        const card = btn.closest(".questao");
-        const marcada = card.querySelector(`input[name="questao-${id}"]:checked`);
-        const resultado = card.querySelector(".resultado");
 
-        resultado.replaceChildren();
+        try {
+            const id = btn.dataset.questao;
+            const card = btn.closest(".questao");
 
-        if (!marcada) {
-            resultado.textContent = "Selecione uma alternativa.";
-            resultado.className = "resultado mt-2 text-warning";
-            return;
-        }
+            const marcada = card.querySelector(
+                `input[name="questao-${id}"]:checked`
+            );
 
-        const resp = await fetch(`/questoes/${id}/responder`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ id_alternativa: marcada.value })
-        });
-        const dados = await resp.json();
+            const resultado = card.querySelector(".resultado");
 
-        // destaca as alternativas
-        card.querySelectorAll(".form-check-label")
-            .forEach(l => l.classList.remove("text-success", "text-danger", "fw-bold"));
+            resultado.replaceChildren();
 
-        card.querySelector(`label[for="q${id}-${dados.id_correta}"]`)
-            .classList.add("text-success", "fw-bold");
+            if (!marcada) {
+                resultado.textContent = "Selecione uma alternativa.";
+                resultado.className = "resultado mt-2 text-warning";
+                return;
+            }
 
-        if (!dados.acertou) {
-            card.querySelector(`label[for="${marcada.id}"]`).classList.add("text-danger");
-        }
+            const resp = await fetch(`/questoes/${id}/responder`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    id_alternativa: marcada.value
+                })
+            });
 
-        // exibe o resultado
-        const msg = document.createElement("strong");
-        msg.className = dados.acertou ? "text-success" : "text-danger";
-        msg.textContent = dados.acertou ? "Acertou!" : "Errou.";
-        resultado.className = "resultado mt-2";
-        resultado.append(msg);
+            const dados = await resp.json();
 
-        // exibe a explicação
-        if (dados.explicacao) {
-            const p = document.createElement("p");
-            p.className = "mt-2 mb-0";
-            p.textContent = dados.explicacao;
-            
+            if (!resp.ok) {
+                throw new Error(dados.erro || "Erro ao verificar resposta.");
+            }
+
+            card.querySelectorAll(".form-check-label")
+                .forEach(l => l.classList.remove(
+                    "text-success",
+                    "text-danger",
+                    "fw-bold"
+                ));
+
+            const correta = card.querySelector(
+                `label[for="q${id}-${dados.id_correta}"]`
+            );
+
+            if (correta) {
+                correta.classList.add("text-success", "fw-bold");
+            }
+
+            if (!dados.acertou) {
+                card.querySelector(`label[for="${marcada.id}"]`)
+                    ?.classList.add("text-danger");
+            }
+
+            const msg = document.createElement("strong");
+            msg.className = dados.acertou
+                ? "text-success"
+                : "text-danger";
+
+            msg.textContent = dados.acertou ? "Acertou!" : "Errou.";
+
+            resultado.className = "resultado mt-2";
+            resultado.append(msg);
+
+            if (dados.explicacao) {
+                const p = document.createElement("p");
+                p.className = "mt-2 mb-0";
+                p.textContent = dados.explicacao;
+                
+            }
+
+        } catch (erro) {
+            console.error("Erro ao verificar resposta:", erro);
+
+            const resultado = btn.closest(".questao")
+                .querySelector(".resultado");
+
+            resultado.textContent = erro.message;
+            resultado.className = "resultado mt-2 text-danger";
         }
     });
 });

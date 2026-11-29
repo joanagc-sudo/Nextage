@@ -51,9 +51,11 @@
             {{/if}}
 
             <!-- IMAGEM DA QUESTÃO -->
-            <img src="/imagens/questoes/q1.jpeg"
-     class="imagem-questao mb-3"
-     alt="Imagem de teste">
+            {{#if tem_imagem}}
+            <img src="/{{imagem}}"
+            class="imagem-questao mb-3"
+            alt="Imagem da questão {{id_questao}}">
+            {{/if}}
 
             <!-- ENUNCIADO / PERGUNTA -->
             <div class="enunciado">
