@@ -35,8 +35,17 @@ const upload = multer({
 });
 
 // verifica se o administrador ta logado
+
 function verificarAdministrador(req, res, next) {
-    if (!req.session.admin) {
+
+    const usuario = req.session.usuario;
+    const admin = req.session.admin;
+
+    const ehAdmin =
+        Boolean(admin) ||
+        (usuario && Number(usuario.tipo_usuario) === 1);
+
+    if (!ehAdmin) {
         return res.status(401).json({
             erro: "Acesso restrito ao administrador."
         });
@@ -44,6 +53,7 @@ function verificarAdministrador(req, res, next) {
 
     next();
 }
+
 
 // cadastra um novo material
 router.post("/", upload.single("arquivo"), async (req, res) => {
@@ -367,8 +377,10 @@ router.post(
 
             arquivoSalvo = req.file.filename;
 
-            const idUsuario = req.session.admin.id;
-            const autor = req.session.admin.nome;
+            const usuarioLogado = req.session.admin || req.session.usuario;
+
+            const idUsuario = usuarioLogado.id;
+            const autor = usuarioLogado.nome;
 
             const [resultado] = await conn.query(`
                 INSERT INTO materiais (
