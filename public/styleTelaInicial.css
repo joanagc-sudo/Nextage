@@ -359,3 +359,8 @@ a.card-atalho:hover {
     text-decoration: none;
     color: inherit;
 }
+
+.adicionar-cronograma {
+    text-decoration: none;
+    width: fit-content;
+}
