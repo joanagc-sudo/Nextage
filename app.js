@@ -63,6 +63,12 @@ app.use(
     })
 );
 
+app.use(session({
+    secret: "nextage-segredo",
+    resave: false,
+    saveUninitialized: false
+}));
+
 // Configuração das sessões
 app.use(
     session({
@@ -121,6 +127,7 @@ app.use("/", (req, res, next) => {
 
 app.use("/", cadastroRoutes);
 app.use("/", loginRoutes);
+app.use("/", loginAdminRoutes);
 
 // rotas que exigem login
 
@@ -135,7 +142,7 @@ app.use("/", exigirLogin, cronometroRoutes);
 app.use("/", exigirLogin, desempenhoRoutes);
 app.use("/", exigirLogin, atualizarUsuarioRoutes);
 app.use("/", exigirLogin, flashcardsEstudanteRoutes);
-app.use("/", exigirLogin, loginAdminRoutes);
+
 
 // rotas que exigem admin
 
