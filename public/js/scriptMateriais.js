@@ -220,15 +220,17 @@ document.addEventListener("DOMContentLoaded", function () {
         // salva o material escolhido pelo usuário
         salvarMaterial.addEventListener("click", async function () {
 
+            console.log("BOTÃO SALVAR FOI CLICADO!");
+
             if (!arquivoSelecionado) {
-                alert("Escolha um arquivo primeiro.");
+                mostrarMensagem("danger", "Escolha um arquivo primeiro.");
                 return;
             }
 
             const materia = selectMateria.value;
 
             if (!materia) {
-                alert("Escolha uma matéria.");
+                mostrarMensagem("danger", "Escolha uma matéria.");
                 return;
             }
 
@@ -245,12 +247,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 await carregarMateriais();
 
-                alert("Material cadastrado com sucesso!");
+                mostrarMensagem("success", "Material cadastrado com sucesso!");
 
             } catch (erro) {
 
                 console.error("Erro ao cadastrar material:", erro);
-                alert("Não foi possível salvar o material: " + erro.message);
+                mostrarMensagem("danger", "Não foi possível salvar o material: " + erro.message);
 
             } finally {
 
@@ -402,7 +404,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             console.error("Erro ao excluir material:", erro);
 
-            alert("Não foi possível excluir o material: " + erro.message);
+            mostrarMensagem("danger", "Não foi possível excluir o material: " + erro.message);
 
             botaoExcluir.disabled = false;
 
@@ -416,7 +418,61 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 // controla os cliques nos cards e apresenta os materiais compartilhados
+function mostrarMensagem(tipo, mensagem) {
+
+    const container = document.getElementById("mensagem-json");
+
+    if (!container) return;
+
+    const alerta = document.createElement("div");
+
+    alerta.className = `alert alert-${tipo} d-flex align-items-center`;
+    alerta.setAttribute("role", "alert");
+    alerta.textContent = mensagem;
+
+    container.innerHTML = "";
+    container.appendChild(alerta);
+
+    setTimeout(function () {
+        alerta.style.transition = "opacity 0.5s ease";
+        alerta.style.opacity = "0";
+
+        setTimeout(function () {
+            alerta.remove();
+        }, 500);
+    }, 3000);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
+
+    // Exibe mensagens de sucesso e erro no padrão do sistema
+function mostrarMensagem(tipo, mensagem) {
+
+    const container = document.getElementById("mensagem-json");
+
+    if (!container) return;
+
+    const alerta = document.createElement("div");
+
+    alerta.className = `alert alert-${tipo} d-flex align-items-center`;
+    alerta.setAttribute("role", "alert");
+
+    alerta.textContent = mensagem;
+
+    container.innerHTML = "";
+    container.appendChild(alerta);
+
+    setTimeout(function () {
+
+        alerta.style.transition = "opacity 0.5s ease";
+        alerta.style.opacity = "0";
+
+        setTimeout(function () {
+            alerta.remove();
+        }, 500);
+
+    }, 3000);
+}
 
     // identifica os elementos do modal
     const modal = document.getElementById("modalMateriaisCompartilhados");
