@@ -1,4 +1,4 @@
-//verifica se o usuário está logado
+// Verifica se o usuário está logado
 function exigirLogin(req, res, next) {
 
     if (!req.session.usuario) {
@@ -8,14 +8,14 @@ function exigirLogin(req, res, next) {
     next();
 }
 
-//verifica se o usuário é administrador
+// Verifica se o usuário é administrador
 function exigirAdmin(req, res, next) {
 
     const usuario = req.session.usuario;
     const admin = req.session.admin;
 
     const ehAdmin =
-        Boolean(admin) ||
+        Boolean(admin && admin.id) ||
         (usuario && Number(usuario.tipo_usuario) === 1);
 
     if (!ehAdmin) {

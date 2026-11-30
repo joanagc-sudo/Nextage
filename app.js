@@ -31,7 +31,7 @@ const atualizarUsuarioRoutes = require("./routes/rotaAtualizarUsuario");
 const flashcardsRoutes = require("./routes/rotaFlashcards");
 const flashcardsEstudanteRoutes = require("./routes/rotaFlashcardsEstudante");
 const gerenciarUsuariosRoutes = require("./routes/rotaGerenciarUsuarios");
-
+const loginAdminRoutes = require("./routes/rotaLoginAdmin");
 
 // Configuração do Handlebars
 app.set("view engine", "hbs");
@@ -135,6 +135,7 @@ app.use("/", exigirLogin, cronometroRoutes);
 app.use("/", exigirLogin, desempenhoRoutes);
 app.use("/", exigirLogin, atualizarUsuarioRoutes);
 app.use("/", exigirLogin, flashcardsEstudanteRoutes);
+app.use("/", exigirLogin, loginAdminRoutes);
 
 // rotas que exigem admin
 

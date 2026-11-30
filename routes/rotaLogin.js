@@ -75,21 +75,41 @@ router.post("/login", async function (req, res) {
         }
 
 
-        req.session.usuario = {
-
-            id: usuario.id_usuario,
-            nome: usuario.nome,
-            email: usuario.email,
-            foto: usuario.foto,
-            tipo_usuario: usuario.tipo_usuario
-
-        };
+       req.session.usuario = {
+    id: usuario.id_usuario,
+    id_usuario: usuario.id_usuario,
+    nome: usuario.nome,
+    email: usuario.email,
+    foto: usuario.foto,
+    tipo_usuario: Number(usuario.tipo_usuario)
+};
 
 if (Number(usuario.tipo_usuario) === 1) {
-    return res.redirect("/admin/login");
+
+    req.session.admin = {
+        id: usuario.id_usuario,
+        nome: usuario.nome,
+        email: usuario.email
+    };
+
+    return req.session.save((erro) => {
+        if (erro) {
+            console.error("Erro ao salvar sessão:", erro);
+            return res.redirect("/tela-login?error=Erro ao iniciar sessão.");
+        }
+
+        return res.redirect("/admin");
+    });
 }
 
-return res.redirect("/tela-inicial");
+return req.session.save((erro) => {
+    if (erro) {
+        console.error("Erro ao salvar sessão:", erro);
+        return res.redirect("/tela-login?error=Erro ao iniciar sessão.");
+    }
+
+    return res.redirect("/tela-inicial");
+});
 
     } catch (error) {
         console.error(
