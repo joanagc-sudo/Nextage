@@ -69,8 +69,8 @@ router.get("/api/questoes-admin/:id", apenasAdmin, async (req, res) => {
         const id = req.params.id;
 
         const [[q]] = await db.query(
-            `SELECT q.id_questao, q.enunciado, q.id_alternativa_correta,
-                    (q.imagem IS NOT NULL) AS tem_imagem, v.banca, v.ano
+            `SELECT q.id_questao, q.enunciado, q.explicacao, q.id_alternativa_correta,
+            (q.imagem IS NOT NULL) AS tem_imagem, v.banca, v.ano
              FROM questoes q
              JOIN vestibulares v ON v.id_vestibular = q.id_vestibular
              WHERE q.id_questao = ?`,
@@ -108,6 +108,7 @@ router.get("/api/questoes-admin/:id", apenasAdmin, async (req, res) => {
 
         res.json({
             enunciado: q.enunciado,
+            explicacao: q.explicacao || "",
             banca: q.banca,
             ano: String(q.ano),
             tem_imagem: !!q.tem_imagem,
@@ -125,7 +126,7 @@ router.get("/api/questoes-admin/:id", apenasAdmin, async (req, res) => {
 router.post("/alterar-questoes/:id", apenasAdmin, upload.single("imagem"), async (req, res) => {
     const idQuestao = req.params.id;
 
-    const { banca, ano, id_conteudo, enunciado, correta,
+    const { banca, ano, id_conteudo, enunciado, explicacao, correta,
         alt_a, alt_b, alt_c, alt_d, alt_e } = req.body;
 
     const textos = { a: alt_a, b: alt_b, c: alt_c, d: alt_d, e: alt_e };
@@ -154,19 +155,20 @@ router.post("/alterar-questoes/:id", apenasAdmin, upload.single("imagem"), async
         }
 
         // Imagem: só troca se enviou uma nova
+        // Imagem: só troca se enviou uma nova
         if (req.file) {
             await connection.query(
                 `UPDATE questoes
-                 SET id_vestibular = ?, enunciado = ?, imagem = ?
-                 WHERE id_questao = ?`,
-                [vest[0].id_vestibular, enunciado.trim(), req.file.buffer, idQuestao]
+         SET id_vestibular = ?, enunciado = ?, explicacao = ?, imagem = ?
+         WHERE id_questao = ?`,
+                [vest[0].id_vestibular, enunciado.trim(), explicacao?.trim() || null, req.file.buffer, idQuestao]
             );
         } else {
             await connection.query(
                 `UPDATE questoes
-                 SET id_vestibular = ?, enunciado = ?
-                 WHERE id_questao = ?`,
-                [vest[0].id_vestibular, enunciado.trim(), idQuestao]
+         SET id_vestibular = ?, enunciado = ?, explicacao = ?
+         WHERE id_questao = ?`,
+                [vest[0].id_vestibular, enunciado.trim(), explicacao?.trim() || null, idQuestao]
             );
         }
 
@@ -207,6 +209,7 @@ router.post("/alterar-questoes/:id", apenasAdmin, upload.single("imagem"), async
                 remover.push(atual.id_alternativas);
             }
         }
+
 
         // Troca a correta 
         await connection.query(

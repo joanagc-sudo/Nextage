@@ -188,6 +188,7 @@
         console.log("Questão carregada:", q);
 
         document.querySelector("[name=enunciado]").value = q.enunciado;
+        document.querySelector("[name=explicacao]").value = q.explicacao ?? "";
         document.querySelector("[name=correta]").value = q.correta;
 
         for (const letra of ["a", "b", "c", "d", "e"]) {
