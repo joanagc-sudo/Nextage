@@ -833,8 +833,130 @@ INSERT INTO `nextage`.`conteudo_material` (`id_conteudo`, `id_material`) VALUES 
 INSERT INTO `nextage`.`conteudo_material` (`id_conteudo`, `id_material`) VALUES (207, 11);
 INSERT INTO `nextage`.`conteudo_material` (`id_conteudo`, `id_material`) VALUES (208, 11);
 
+
+-- =====================================================
+-- CORREÇÃO DAS ASSOCIAÇÕES ENTRE CONTEÚDOS E MATERIAIS
+-- =====================================================
+
+INSERT IGNORE INTO conteudo_material (id_conteudo, id_material)
+
+SELECT
+    c.id_conteudo,
+    m.id_material
+
+FROM conteudos c
+
+INNER JOIN (
+    SELECT 4 AS id_disciplina, 4 AS id_material
+    UNION ALL SELECT 5, 5
+    UNION ALL SELECT 6, 6
+    UNION ALL SELECT 8, 8
+    UNION ALL SELECT 10, 10
+    UNION ALL SELECT 11, 11
+) AS associacoes
+    ON c.id_disciplina = associacoes.id_disciplina
+
+INNER JOIN materiais m
+    ON m.id_material = associacoes.id_material;
+
 COMMIT;
 
+
+START TRANSACTION;
+
+-- ==========================================
+-- GEOGRAFIA (disciplina 4 / material 4)
+-- ==========================================
+
+INSERT INTO conteudos (id_conteudo, id_disciplina, nome) VALUES
+(209, 4, 'Conceitos da Geografia'),
+(210, 4, 'Terra'),
+(211, 4, 'Cartografia'),
+(212, 4, 'Fuso Horário'),
+(213, 4, 'Espaço Brasileiro'),
+(214, 4, 'Geologia'),
+(215, 4, 'Geomorfologia'),
+(216, 4, 'Minérios e Minerais');
+
+-- ==========================================
+-- ESPANHOL (disciplina 5 / material 5)
+-- ==========================================
+
+INSERT INTO conteudos (id_conteudo, id_disciplina, nome) VALUES
+(217, 5, 'Cultura Hispânica');
+
+-- ==========================================
+-- FÍSICA (disciplina 6 / material 6)
+-- ==========================================
+
+INSERT INTO conteudos (id_conteudo, id_disciplina, nome) VALUES
+(218, 6, 'Cinemática'),
+(219, 6, 'Dinâmica'),
+(220, 6, 'Trabalho e Energia'),
+(221, 6, 'Termologia'),
+(222, 6, 'Óptica');
+
+-- ==========================================
+-- HISTÓRIA (disciplina 8 / material 8)
+-- ==========================================
+
+INSERT INTO conteudos (id_conteudo, id_disciplina, nome) VALUES
+(223, 8, 'Idade Média'),
+(224, 8, 'Idade Moderna'),
+(225, 8, 'Idade Contemporânea');
+
+-- ==========================================
+-- QUÍMICA (disciplina 10 / material 10)
+-- ==========================================
+
+INSERT INTO conteudos (id_conteudo, id_disciplina, nome) VALUES
+(226, 10, 'Funções Inorgânicas'),
+(227, 10, 'Estequiometria'),
+(228, 10, 'Soluções');
+
+-- ==========================================
+-- SOCIOLOGIA (disciplina 11 / material 11)
+-- ==========================================
+
+INSERT INTO conteudos (id_conteudo, id_disciplina, nome) VALUES
+(229, 11, 'Cultura e Sociedade'),
+(230, 11, 'Movimentos Sociais');
+
+-- ==========================================
+-- ASSOCIAÇÃO DOS NOVOS CONTEÚDOS
+-- AOS MATERIAIS EXISTENTES
+-- ==========================================
+
+INSERT INTO conteudo_material (id_conteudo, id_material) VALUES
+(209, 4),
+(210, 4),
+(211, 4),
+(212, 4),
+(213, 4),
+(214, 4),
+(215, 4),
+(216, 4),
+
+(217, 5),
+
+(218, 6),
+(219, 6),
+(220, 6),
+(221, 6),
+(222, 6),
+
+(223, 8),
+(224, 8),
+(225, 8),
+
+(226, 10),
+(227, 10),
+(228, 10),
+
+(229, 11),
+(230, 11);
+
+COMMIT;
 
 -- -----------------------------------------------------
 -- Data for table `nextage`.`disciplinas_paginas`
