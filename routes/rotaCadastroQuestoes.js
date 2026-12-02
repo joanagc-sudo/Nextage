@@ -100,6 +100,7 @@ router.post("/cadastro-questoes", upload.single("imagem"), async (req, res) => {
         banca,
         ano,
         id_conteudo,
+        explicacao,
         enunciado,
         correta,
         alt_a,
@@ -123,11 +124,11 @@ router.post("/cadastro-questoes", upload.single("imagem"), async (req, res) => {
     const conteudos = [].concat(id_conteudo || []);
 
     // verifica os campos obrigatórios
-    if (!banca || !ano || conteudos.length === 0 ||
+    if (!banca || !ano || conteudos.length === 0 || !explicacao?.trim()||
         !enunciado?.trim() || !letras.includes(correta)) {
 
         return res.redirect(
-            "/cadastro-questoes?error=Preencha enunciado, banca, ano, conteúdo e a alternativa correta."
+            "/cadastro-questoes?error=Preencha explicacão, enunciado, banca, ano, conteúdo e a alternativa correta."
         );
     }
 
@@ -171,10 +172,15 @@ router.post("/cadastro-questoes", upload.single("imagem"), async (req, res) => {
 
         // cadastra a questão
         const [q] = await connection.query(
-            `INSERT INTO questoes
-             (id_vestibular, id_alternativa_correta, enunciado, imagem)
-             VALUES (?, 0, ?, ?)`,
-            [id_vestibular, enunciado.trim(), imagem]
+        `INSERT INTO questoes
+        (id_vestibular, id_alternativa_correta, explicacao, enunciado, imagem)
+        VALUES (?, 0, ?, ?, ?)`,
+        [
+            id_vestibular,
+            explicacao?.trim() || null,
+            enunciado.trim(),
+            imagem
+        ]
         );
 
         // obtém o id gerado para a questão
