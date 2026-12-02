@@ -1,5 +1,3 @@
-
-
 const express = require("express");
 
 const conn = require("../database");
@@ -102,7 +100,7 @@ router.post("/filtar", async function (req, res) {
 
 
         // Palavra-chave
-  
+
         if (palavraChave.trim() !== "") {
 
             filtros.push(
@@ -115,7 +113,7 @@ router.post("/filtar", async function (req, res) {
         }
 
 
-  
+
         // converte os parametros para consulta no mysql com and entre cada um dos filtros
 
         const where = filtros.length > 0
@@ -136,7 +134,11 @@ router.post("/filtar", async function (req, res) {
 
                 q.enunciado,
 
-                (q.imagem IS NOT NULL) AS tem_imagem,
+                q.explicacao,
+
+                q.imagem,
+
+                (q.imagem IS NOT NULL AND q.imagem <> '') AS tem_imagem,
 
                 v.nome AS vestibular,
 
@@ -184,6 +186,8 @@ router.post("/filtar", async function (req, res) {
                 q.id_questao,
 
                 q.enunciado,
+
+                q.explicacao,
 
                 q.imagem,
 
