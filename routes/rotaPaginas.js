@@ -12,7 +12,7 @@ router.get("/teste", (req, res) => {
 // Tela inicial
 router.get("/tela-inicial", (req, res) => {
     res.render("indexTelaInicial", {
-        layout: "/layouts/main",
+        layout: "/layouts/mainAgradecimentos",
         query: req.query
     });
 });

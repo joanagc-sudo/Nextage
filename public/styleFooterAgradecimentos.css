@@ -1,0 +1,78 @@
+.footer-agradecimentos {
+    background-color: #4996A3;
+    color: #FFFDF7;
+    font-family: "Momo Trust Display", sans-serif;
+
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 25px 5% 12px;
+}
+
+/* Organização das duas colunas */
+.footer-conteudo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+
+    align-items: center;
+    min-height: 130px;
+}
+
+
+.footer-professores,
+.footer-equipe {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.footer-agradecimentos h4 {
+    font-size: 19px;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.footer-agradecimentos ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-agradecimentos li {
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* Créditos finais */
+.footer-final {
+    max-width: 1250px;
+    margin: 20px auto 0;
+    padding-top: 12px;
+
+    border-top: 1px solid rgba(255,255,255,0.3);
+    text-align: center;
+}
+
+.footer-final p {
+    font-size: 12px;
+    margin: 0;
+}
+
+/* Responsividade */
+@media (max-width: 650px) {
+
+    .footer-conteudo {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        min-height: auto;
+    }
+
+    .footer-agradecimentos h4 {
+        font-size: 17px;
+    }
+
+}
