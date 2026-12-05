@@ -19,7 +19,7 @@
     width: 100%;
     margin: 0 auto;
 
-    align-items: center;
+    align-items: start;
     min-height: 130px;
 }
 
@@ -28,7 +28,7 @@
 .footer-equipe {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
 }
 .footer-agradecimentos h4 {
     font-size: 19px;
