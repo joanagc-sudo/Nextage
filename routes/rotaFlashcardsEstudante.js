@@ -6,13 +6,10 @@ const router = express.Router();
 
 // Verifica se o estudante está logado
 function verificarEstudante(req, res, next) {
-    if (!req.session.usuario) {
-        return res.redirect("/tela-login");
-    }
 
-    // Impede que administradores acessem a área do estudante
-    if (Number(req.session.usuario.tipo_usuario) === 1) {
-        return res.redirect("/admin");
+    // Permite estudantes e administradores logados
+    if (!req.session.usuario && !req.session.admin) {
+        return res.redirect("/tela-login");
     }
 
     next();

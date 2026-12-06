@@ -1,13 +1,12 @@
 // Verifica se o usuário está logado
 function exigirLogin(req, res, next) {
 
-    if (!req.session.usuario) {
+    if (!req.session.usuario && !req.session.admin) {
         return res.redirect("/tela-login");
     }
 
     next();
 }
-
 // Verifica se o usuário é administrador
 function exigirAdmin(req, res, next) {
 
