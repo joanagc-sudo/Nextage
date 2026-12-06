@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Momo+Trust+Display&display=swap');
 
 * {
@@ -6,15 +7,15 @@
     box-sizing: border-box;
 }
 
-body{
+body {
     background-color: #9DC8CF;
     font-family: 'Momo Trust Display', sans-serif;
-    color: #428591 ;
+    color: #428591;
 }
 
 .pagina-flashcards {
     min-height: 100vh;
-    background-color: 9DC8CF;
+    background-color: #9DC8CF;
     padding: 30px 7%;
     font-family: "Momo Trust Display", sans-serif;
 }
@@ -24,7 +25,9 @@ body{
     margin: 0 auto;
 }
 
-/* Cabeçalho compacto */
+/* =========================================
+   CABEÇALHO
+========================================= */
 
 .flashcards-topo {
     display: flex;
@@ -69,7 +72,9 @@ body{
     flex-shrink: 0;
 }
 
-/* Títulos das seções */
+/* =========================================
+   TÍTULOS DAS SEÇÕES
+========================================= */
 
 .flashcards-secao-titulo {
     margin-bottom: 18px;
@@ -86,7 +91,9 @@ body{
     font-size: 13px;
 }
 
-/* Grade de cartões */
+/* =========================================
+   GRADE DE CARTÕES
+========================================= */
 
 .flashcards-grade {
     display: grid;
@@ -94,7 +101,9 @@ body{
     gap: 18px;
 }
 
-/* Cartões de disciplina e conteúdo */
+/* =========================================
+   CARTÕES DE DISCIPLINA E CONTEÚDO
+========================================= */
 
 .flashcard-disciplina,
 .flashcard-conteudo {
@@ -180,7 +189,9 @@ body{
     color: #0C6878;
 }
 
-/* Botão voltar */
+/* =========================================
+   BOTÃO VOLTAR
+========================================= */
 
 .flashcards-voltar {
     display: inline-flex;
@@ -198,7 +209,9 @@ body{
     transform: translateX(-3px);
 }
 
-/* Estado vazio */
+/* =========================================
+   ESTADO VAZIO
+========================================= */
 
 .flashcards-vazio {
     grid-column: 1 / -1;
@@ -267,7 +280,9 @@ body{
     transition: width 0.4s ease;
 }
 
-/* Área do cartão */
+/* =========================================
+   ÁREA DO CARTÃO
+========================================= */
 
 .cartoes-area {
     perspective: 1200px;
@@ -303,7 +318,9 @@ body{
     transform: rotateY(180deg);
 }
 
-/* Frente e verso */
+/* =========================================
+   FRENTE E VERSO
+========================================= */
 
 .cartao-face {
     position: absolute;
@@ -317,9 +334,9 @@ body{
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 18px;
 
     text-align: center;
+
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
 }
@@ -335,46 +352,84 @@ body{
     transform: rotateY(180deg);
 }
 
-/* Etiqueta pergunta/resposta */
+/* =========================================
+   ETIQUETA PERGUNTA / RESPOSTA
+========================================= */
 
 .cartao-etiqueta {
+    position: absolute;
+    top: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 90%;
+    text-align: center;
+
     font-size: 12px;
     font-weight: bold;
     letter-spacing: 1.5px;
     color: #428591;
 }
 
-/* Etiqueta do verso */
-
 .cartao-verso .cartao-etiqueta {
     color: #D8EDF2;
 }
 
-/* Texto centralizado */
+/* =========================================
+   TEXTO DA PERGUNTA E RESPOSTA
+========================================= */
+
 
 .cartao-texto {
-    width: 100%;
-    max-width: 620px;
+    position: relative !important;
+
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+
+    transform: none !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+
+    margin: auto 0 !important;
+    padding: 0 15px !important;
+
+    display: block !important;
+
+    text-align: center !important;
+    text-indent: 0 !important;
 
     font-size: 22px;
     font-weight: 500;
     line-height: 1.5;
 
-    color: #0C6878;
-    overflow-wrap: anywhere;
-    white-space: pre-wrap;
+    /* CORREÇÃO PRINCIPAL */
+    white-space: normal !important;
 
-    text-align: center;
-    margin: auto 0;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+
+    color: #0C6878;
 }
 
 .cartao-verso .cartao-texto {
     color: #FFFDF7;
 }
 
-/* Instrução para virar */
+
 
 .cartao-instrucao {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 90%;
+    text-align: center;
+
     font-size: 12px;
     color: #428591;
 }
@@ -529,7 +584,6 @@ body{
     .cartao-texto {
         font-size: 19px;
     }
-
 }
 
 @media (max-width: 480px) {
@@ -574,5 +628,4 @@ body{
         padding: 10px 13px;
         font-size: 12px;
     }
-
 }
