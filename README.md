@@ -48,21 +48,21 @@ Agradecemos às seguintes pessoas que contribuíram para este projeto:
 <table>
   <tr>
     <td align="center">
-      <a href="https://github.com/joanagc-sudo" title="github-profile-joao">
+      <a href="https://github.com/joanagc-sudo" title="github-profile-joana">
         <sub>
           <b>Joana Gonçalves Cardoso</b>
         </sub>
       </a>
     </td>
     <td align="center">
-      <a href="hhttps://github.com/juliagkehl" title="github-profile-oliver">
+      <a href= "https://github.com/juliagkehl" title="github-profile-julia">
         <sub>
           <b>Julia Gabriely Kehl</b>
         </sub>
       </a>
     </td>
     <td align="center">
-       <a href="https://github.com/dudsschafer-web" title="github-profile-heloisa">
+       <a href="https://github.com/dudsschafer-web" title="github-profile-duda">
         <sub>
           <b>Maria Eduarda dos Santos Schafer</b>
         </sub>
